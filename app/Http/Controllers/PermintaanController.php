@@ -39,6 +39,12 @@ class PermintaanController extends Controller
         $data = $request->validate([
             'jenis_surat_id' => ['required', 'integer', 'exists:jenis_surats,id'],
             'catatan' => ['required', 'string', 'max:200'],
+        ], [
+            'jenis_surat_id.required' => 'Jenis surat wajib dipilih.',
+            'jenis_surat_id.integer' => 'Jenis surat tidak valid.',
+            'jenis_surat_id.exists' => 'Jenis surat yang dipilih tidak tersedia.',
+            'catatan.required' => 'Catatan wajib diisi.',
+            'catatan.max' => 'Catatan maksimal 200 karakter.',
         ]);
 
         $request->user()->permintaans()->create([

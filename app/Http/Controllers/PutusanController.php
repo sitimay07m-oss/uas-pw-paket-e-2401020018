@@ -20,6 +20,11 @@ class PutusanController extends Controller
         $data = $request->validate([
             'status' => ['required', Rule::in(['disetujui', 'ditolak'])],
             'catatan_admin' => ['required', 'string', 'max:200'],
+        ], [
+            'status.required' => 'Status putusan wajib dipilih.',
+            'status.in' => 'Status putusan harus disetujui atau ditolak.',
+            'catatan_admin.required' => 'Catatan keputusan wajib diisi.',
+            'catatan_admin.max' => 'Catatan keputusan maksimal 200 karakter.',
         ]);
 
         $permintaan->update([
